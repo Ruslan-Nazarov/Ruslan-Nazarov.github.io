@@ -2,22 +2,30 @@
 import ProjectList from './ProjectList.astro';
 import {projectCatalog} from '../lib/project-catalog.mjs';
 const {rows,lang}=Astro.props;
-const {ai,categories,prompts}=projectCatalog(rows);
+const {categories,prompts}=projectCatalog(rows);
 const promptsUrl=prompts?.links?.[0]?.url;
 ---
-<nav class="project-directory" aria-label={lang==='ru'?'Направления проектов':'Project sections'}>
-  <a href="#ai">{lang==='ru'?'ИИ':'AI'}</a>
-  <a href="#vibecoding">{lang==='ru'?'Вайбкодинг':'Vibe coding'}</a>
+<nav class="project-directory" aria-label={lang==='ru'?'Тематические направления':'Thematic directions'}>
+  {categories.map(category=><a href={`#direction-${category.id}`}>{category[lang as 'ru'|'en']}</a>)}
+  <a href="#author-method">{lang==='ru'?'Авторский метод':'Author method'}</a>
 </nav>
-<section class="project-section" id="ai" aria-labelledby="ai-heading">
-  <h2 id="ai-heading">{lang==='ru'?'ИИ':'AI'}</h2>
-  <ProjectList rows={ai} lang={lang}/>
-</section>
-<section class="project-section" id="vibecoding" aria-labelledby="vibecoding-heading">
-  <h2 id="vibecoding-heading">{lang==='ru'?'Вайбкодинг':'Vibe coding'}</h2>
-  <p class="project-prompts">{lang==='ru'?'Приложения, которые я создаю с помощью ИИ. Промпты и задания для разработки публикую в ':'Applications I build with AI. I publish development prompts and specifications in '}{promptsUrl?<a href={promptsUrl} rel="noopener noreferrer">useful_prompts ↗</a>:<>useful_prompts</>}.{lang==='ru'?' Ниже — описания приложений по категориям.':' The applications are described by category below.'}</p>
-  {categories.map(category=><section class="project-category" aria-labelledby={`category-${category.id}`}>
-    <h3 id={`category-${category.id}`}>{category[lang as 'ru'|'en']}</h3>
-    <ProjectList rows={category.rows} lang={lang} heading="h4"/>
+<section class="project-section" aria-label={lang==='ru'?'Тематические направления':'Thematic directions'}>
+  {categories.map(category=><section class="project-category" id={`direction-${category.id}`} aria-labelledby={`category-${category.id}`}>
+    <h2 id={`category-${category.id}`}>{category[lang as 'ru'|'en']}</h2>
+    {(lang==='ru'?category.summary_ru:category.summary_en)&&<p class="small muted">{lang==='ru'?category.summary_ru:category.summary_en}</p>}
+    <ProjectList rows={category.rows} lang={lang} heading="h3"/>
   </section>)}
+</section>
+<section class="project-section" id="author-method" aria-labelledby="author-method-heading">
+  <h2 id="author-method-heading">{lang==='ru'?'Авторский метод: от человеческой деятельности к программным продуктам':'Author Method: From Human Activity to Software Products'}</h2>
+  <p>{lang==='ru'
+    ?'В основе всех разработок лежит единый метод — формализация протокола человеческой деятельности (Human Activity Protocol) вместо создания разрозненных чат-обёрток:'
+    :'Every system in this portfolio is built through a shared method—formalizing the Human Activity Protocol rather than wrapping tasks in generic chat interfaces:'}</p>
+  <ol>
+    <li><strong>{lang==='ru'?'Феноменология и критика деятельности:':'Phenomenology & Critique of Human Activity:'}</strong> {lang==='ru'?'выявление пробелов понимания, операционного трения и рисков утечки данных в естественном процессе (обучении, праве, науке, локальной работе).':'identifying comprehension gaps, operational friction, and data-leakage risks in the native workflow.'}</li>
+    <li><strong>{lang==='ru'?'Формализация протокола и границ:':'Formalizing the Protocol & Boundaries:'}</strong> {lang==='ru'?'закрепление инвариантов в контрактах (AGENTS.md, AIProposal, HistoryFirewall, 3-режимная маршрутизация приватности, fail-closed шлюзы).':'encoding invariants in explicit contracts (AGENTS.md, AIProposal, HistoryFirewall, 3-mode privacy routing, fail-closed gateways).'}</li>
+    <li><strong>{lang==='ru'?'Разграничение вклада человека и ИИ-агентов:':'Human–AI Role Separation:'}</strong> {lang==='ru'?'автор определяет архитектуру, эпистемические границы и приёмку; ИИ-агенты реализуют код и тесты по спецификациям, не подменяя человеческое суждение.':'the human architect owns goals, epistemic boundaries, and acceptance; AI coding agents implement code and tests under specification.'}</li>
+    <li><strong>{lang==='ru'?'Воспроизводимые артефакты и честная верификация:':'Verifiable Artifacts & Honest Verification:'}</strong> {lang==='ru'?'релизы сопровождаются тестами и отчётами с явным отделением прототипов и технических проверок от недоказанной пользовательской эффективности.':'releases ship with regression suites and acceptance reports, explicitly separating prototypes and technical checks from unproven user efficacy.'}</li>
+  </ol>
+  <p class="project-prompts">{lang==='ru'?'Промпты и задания для разработки публикую в ':'Development prompts and specifications are published in '}{promptsUrl?<a href={promptsUrl} rel="noopener noreferrer">useful_prompts ↗</a>:<>useful_prompts</>}.</p>
 </section>

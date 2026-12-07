@@ -1,0 +1,36 @@
+{
+  "id": "pai",
+  "slug": "pai",
+  "publish": true,
+  "ready_ru": true,
+  "ready_en": true,
+  "title_ru": "PAI — Personal AI Infrastructure",
+  "title_en": "PAI — Personal AI Infrastructure",
+  "summary_ru": "Публичный концептуально-архитектурный кейс экосистемы персональной ИИ-инфраструктуры, построенной вокруг протокола человеческой деятельности (Human Activity Protocol) и детерминированных контуров управления.",
+  "summary_en": "Public conceptual and architectural case study of a Personal AI Infrastructure ecosystem built around the Human Activity Protocol and deterministic control planes.",
+  "body_ru": "> **Публичный архитектурный кейс (концептуальный обзор экосистемы).** Документ обобщает сквозной архитектурный паттерн без раскрытия локальных конфигураций и непубличных репозиториев.\n\n## Архитектурный принцип: протокол человеческой деятельности\n\n**PAI (Personal AI Infrastructure)** — развивающаяся человеко-центричная вычислительная архитектура, основной единицей которой выступает **протокол человеческой деятельности (Human Activity Protocol)**. Вместо создания изолированных программных функций или обёрток вокруг чата каждая система экосистемы формализует конкретный цикл человеческой деятельности:\n\n1. **Феноменология и критика деятельности:** выявление пробелов понимания, операционного трения и рисков утечки данных в естественном рабочем процессе (юридическая работа, математическое исследование, научный поиск, управление локальными сервисами).\n2. **Формализация протокола:** закрепление явных правил, инвариантов и границ в машиночитаемых контрактах (`AGENTS.md`, `PROTOCOL.md`, шлюзы одобрения `AIProposal`, `HistoryFirewall`, трёхрежимная маршрутизация приватности, `maintenance_request.py`).\n3. **Разделение ролей человека и ИИ:** человек-архитектор и пользователь владеет целями, гипотезами, прогнозами и финальными решениями; ИИ-агенты генерируют кандидатов, ищут по корпусам и выполняют формальные проверки за fail-closed границами.\n4. **Проверяемые артефакты и приёмка:** разбиение работы на воспроизводимые релизы с регрессионными наборами, манифестами SHA-256 и отчётами о приёмке.\n\nНа инфраструктурном уровне протокол опирается на три операционных принципа: **неразрушающую локальную структуру**, **детерминированные контуры управления** и **вспомогательные HUD-интерфейсы**, дополняющие, а не заменяющие рабочую среду прямого манипулирования.\n\n## Карта компонентов экосистемы\n\n- **Опубликованные узлы (All Rights Reserved, не open-source):** `Albert` (центр приложений и Windows Job Objects), `AI Hub` (fail-closed шлюз квот LLM для Desktop и Cloudflare Cloud).\n- **Закрытые / внутренние узлы экосистемы:** `StateDesk` (отделённая телеметрия ПК и доступности провайдеров), `MCP Control` (5-слойный трей-менеджер MCP-серверов), `FileScope` (`.NET 10` + SQLite FTS5 + локальный семантический поиск ONNX), `Atlas` (пространственный центр управления: граф созвездия, матрица, стратегия).\n- **Планируемые интеграции:** встроенный унифицированный санитайзер ПДн (Privacy Proxy) внутри `AI Hub` и выделение лёгкого **Product SDK** без фоновых демонов.\n\n[[media:pai-atlas-constellation]]\n\n## Авторский вклад и реализация ИИ-агентами\n\n- **Автор (Руслан Назаров — AI Product Architect & Researcher):** разработал архитектурные принципы PAI, протокол человеческой деятельности, разделение границ между подсистемами и координировал многоагентную реализацию.\n- **ИИ-агенты:** реализация отдельных компонентов и тестов выполнялась ИИ-агентами кодирования под архитектурным контролем автора.",
+  "body_en": "> **Public Architectural Case Study (Conceptual Ecosystem Overview).** This document summarizes the cross-project architectural pattern without exposing internal local configurations or non-public repositories.\n\n## Architectural Principle: The Human Activity Protocol\n\n**PAI (Personal AI Infrastructure)** is an evolving, human-centric computing architecture built around the **Human Activity Protocol** as its primary architectural unit. Rather than starting from isolated software features or generic chat wrappers, each system in the ecosystem formalizes a concrete human activity loop:\n\n1. **Phenomenology & Critique of Human Activity:** Identifying comprehension gaps, operational friction, and data-leakage risks in the native workflow (legal drafting, mathematical research, scientific inquiry, local service management).\n2. **Formalizing the Human Activity Protocol:** Encoding explicit rules, invariants, and boundaries in machine-readable contracts (`AGENTS.md`, `PROTOCOL.md`, `AIProposal` approval gates, `HistoryFirewall`, 3-mode privacy routing, `maintenance_request.py`).\n3. **Human–AI Role Separation:** The human architect/user owns goals, hypotheses, forecasts, and final publication/insertion decisions; AI agents generate candidates, search corpora, and execute formal checks behind fail-closed boundaries.\n4. **Verifiable Artifacts & Acceptance:** Decomposing work into reproducible releases with regression suites, SHA-256 manifests, and acceptance reports.\n\nAcross the infrastructure layer, this protocol is supported by three operational principles: **non-destructive local structure**, **deterministic control planes**, and **complementary HUDs** that augment rather than replace direct-manipulation desktop workspaces.\n\n## Ecosystem Component Map\n\n- **Published Nodes (All Rights Reserved, not open-source):** `Albert` (App Center & Windows Job Object lifecycle manager), `AI Hub` (fail-closed Desktop + Cloudflare Cloud LLM quota gateway).\n- **Closed / Internal Ecosystem Nodes:** `StateDesk` (decoupled PC telemetry & provider health monitor), `MCP Control` (5-layer Windows tray manager for MCP servers), `FileScope` (`.NET 10` + SQLite FTS5 + local ONNX semantic search), `Atlas` (spatial command center: Constellation graph, Matrix, Strategy).\n- **Proposed Integrations:** Embedding a unified PII sanitizer as a Privacy Proxy inside `AI Hub` and extracting a lightweight, zero-daemon **Product SDK** for standalone desktop apps.\n\n[[media:pai-atlas-constellation]]\n\n## Author Role & AI-Agent Attribution\n\n- **Author (Ruslan Nazarov — AI Product Architect & Researcher):** Conceived the PAI architectural principles, the Human Activity Protocol, decoupled system boundaries, and coordinated multi-agent implementation across the ecosystem.\n- **AI Coding Agents:** Component implementations and automated test suites were built by AI coding agents under author specifications.",
+  "editorialStatus": "final",
+  "relatedProjects": [
+    "ai-hub",
+    "albert",
+    "serpilis"
+  ],
+  "relatedPublications": [],
+  "tags": [
+    "AI",
+    "Personal tool",
+    "Research"
+  ],
+  "featured": true,
+  "heroImage": "",
+  "gallery": [],
+  "links": [],
+  "status": "active",
+  "order": 8,
+  "statusLabel_ru": "Архитектурный кейс",
+  "statusLabel_en": "Architectural case study",
+  "license": "Conceptual Case Study",
+  "byline_ru": "Руслан Назаров · AI Product Architect & Researcher",
+  "byline_en": "Ruslan Nazarov · AI Product Architect & Researcher"
+}

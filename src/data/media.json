@@ -313,6 +313,231 @@
       ],
       "project": "mathematical-parser",
       "uploadedAt": "2026-10-31T08:16:39.525Z"
+    },
+    {
+      "id": "worldlab-laboratory-workspace",
+      "path": "/media/worldlab-laboratory/workspace.png",
+      "title": "LAboratoRY: six-laboratory workspace shell",
+      "alt_ru": "Рабочая оболочка LAboratoRY (WorldLab): шесть взаимосвязанных лабораторий и межисследовательские сценарии.",
+      "alt_en": "LAboratoRY (WorldLab) workspace shell: six interconnected laboratories and cross-lab scenarios.",
+      "caption_ru": "Рабочая оболочка LAboratoRY (WorldLab): шесть лабораторий с разграничением эпистемических статусов.",
+      "caption_en": "LAboratoRY (WorldLab) workspace shell: six laboratories with explicit epistemic status separation.",
+      "tags": [
+        "worldlab-laboratory",
+        "workspace"
+      ],
+      "project": "worldlab-laboratory",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "worldlab-laboratory-simulation",
+      "path": "/media/worldlab-laboratory/simulation.png",
+      "title": "LAboratoRY: Physics Theater and branch comparison",
+      "alt_ru": "Физический театр LAboratoRY и сравнение веток детерминированной симуляции.",
+      "alt_en": "LAboratoRY Physics Theater and deterministic simulation branch comparison.",
+      "caption_ru": "Физический театр и сравнение веток симуляции в LAboratoRY.",
+      "caption_en": "Physics Theater and scenario branch comparison in LAboratoRY.",
+      "tags": [
+        "worldlab-laboratory",
+        "simulation"
+      ],
+      "project": "worldlab-laboratory",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "heureka-screen-00",
+      "path": "/media/heureka/screen-00.png",
+      "title": "Heureka: welcome and era selection",
+      "alt_ru": "Стартовый экран Heureka (Школа открытий): выбор исторической эпохи и режима исследования.",
+      "alt_en": "Heureka (School of Discovery) welcome screen: historical era and inquiry mode selection.",
+      "caption_ru": "Стартовый экран Heureka: выбор одной из пяти исторических эпох (1600–1905).",
+      "caption_en": "Heureka welcome screen: selecting one of five historical eras (1600–1905).",
+      "tags": [
+        "school-of-discovery-heureka",
+        "welcome"
+      ],
+      "project": "school-of-discovery-heureka",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "heureka-e01-workshop",
+      "path": "/media/heureka/e01-workshop.png",
+      "title": "Heureka: E01 pendulum experiment workshop",
+      "alt_ru": "Экспериментальная мастерская Heureka (E01 Маятник): приборы с шумом измерений и рабочая сцена.",
+      "alt_en": "Heureka E01 pendulum experiment workshop: noisy instruments and laboratory viewport.",
+      "caption_ru": "Мастерская эксперимента E01 (маятник) в Heureka: замеры с реалистичным шумом и погрешностями.",
+      "caption_en": "Heureka E01 pendulum experiment workshop with realistic instrument noise and error bars.",
+      "tags": [
+        "school-of-discovery-heureka",
+        "workshop"
+      ],
+      "project": "school-of-discovery-heureka",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "heureka-screen-02",
+      "path": "/media/heureka/screen-02.png",
+      "title": "Heureka: scientific analysis and hypothesis view",
+      "alt_ru": "Экран анализа и предрегистрации гипотез в Heureka.",
+      "alt_en": "Scientific analysis and hypothesis pre-registration view in Heureka.",
+      "caption_ru": "Анализ результатов и журнал предрегистрации гипотез в Heureka.",
+      "caption_en": "Scientific analysis and SHA-256 hypothesis pre-registration ledger in Heureka.",
+      "tags": [
+        "school-of-discovery-heureka",
+        "analysis"
+      ],
+      "project": "school-of-discovery-heureka",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "comic-director-stage-manga",
+      "path": "/media/comic-director/stage-manga.png",
+      "title": "Comic Director: 3D staging and manga mode",
+      "alt_ru": "3D-сцена и режим манги в Comic Director: скелетная постановка и камера.",
+      "alt_en": "3D staging and manga render mode in Comic Director: skeletal rig and camera direction.",
+      "caption_ru": "3D-постановка сцены и стиль рендера манги в Comic Director.",
+      "caption_en": "3D character staging and manga render mode in Comic Director.",
+      "tags": [
+        "comic-director",
+        "3d-stage"
+      ],
+      "project": "comic-director",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "comic-director-pages-editor",
+      "path": "/media/comic-director/pages-editor.png",
+      "title": "Comic Director: page layout and lettering editor",
+      "alt_ru": "Редактор страниц и леттеринга в Comic Director.",
+      "alt_en": "Page layout and lettering editor in Comic Director.",
+      "caption_ru": "Редактор вёрстки страниц, кадров и баблов в Comic Director.",
+      "caption_en": "Page layout, panel framing, and lettering editor in Comic Director.",
+      "tags": [
+        "comic-director",
+        "pages"
+      ],
+      "project": "comic-director",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "ai-hub-dashboard",
+      "path": "/media/ai-hub/dashboard.png",
+      "title": "AI Hub: desktop control plane dashboard",
+      "alt_ru": "Панель управления AI Hub Desktop: квоты, маршрутизация моделей и журнал запросов.",
+      "alt_en": "AI Hub Desktop control plane dashboard: quotas, model routing, and request ledger.",
+      "caption_ru": "Панель управления AI Hub Desktop (запущено с демонстрационной конфигурацией guard.example.json).",
+      "caption_en": "AI Hub Desktop control plane dashboard (running with guard.example.json).",
+      "tags": [
+        "ai-hub",
+        "dashboard"
+      ],
+      "project": "ai-hub",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "albert-overview",
+      "path": "/media/albert/overview.png",
+      "title": "Albert: App Center overview",
+      "alt_ru": "Главное окно Albert App Center: список локальных сервисов, статусы и управление запуском.",
+      "alt_en": "Albert App Center overview: local services list, status probes, and launch controls.",
+      "caption_ru": "Главное окно Albert App Center с контролем локальных серверов и приложений.",
+      "caption_en": "Albert App Center overview with local server and application controls.",
+      "tags": [
+        "albert",
+        "overview"
+      ],
+      "project": "albert",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "albert-maintenance",
+      "path": "/media/albert/maintenance.png",
+      "title": "Albert: maintenance and operations view",
+      "alt_ru": "Окно обслуживания и диагностики Albert: очередь обновлений и журналы.",
+      "alt_en": "Albert maintenance and operations view: update queue and diagnostics.",
+      "caption_ru": "Режим обслуживания и диагностики в Albert App Center.",
+      "caption_en": "Maintenance queue and operations diagnostics view in Albert App Center.",
+      "tags": [
+        "albert",
+        "maintenance"
+      ],
+      "project": "albert",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "serpilis-main",
+      "path": "/media/serpilis/main.png",
+      "title": "Серпіліс: main legal workspace",
+      "alt_ru": "Главное окно юридической среды Серпіліс (обезличенный снимок).",
+      "alt_en": "Serpilis main legal workspace (redacted screenshot).",
+      "caption_ru": "Главное окно AI-native юридического рабочего пространства Серпіліс.",
+      "caption_en": "Main workspace of the Serpilis AI-native legal environment.",
+      "tags": [
+        "serpilis",
+        "workspace"
+      ],
+      "project": "serpilis",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "serpilis-calculators",
+      "path": "/media/serpilis/calculators.png",
+      "title": "Серпіліс: legal calculators module",
+      "alt_ru": "Модуль юридических и процессуальных калькуляторов в Серпіліс.",
+      "alt_en": "Legal calculators module in Serpilis.",
+      "caption_ru": "Модуль специализированных юридических калькуляторов в Серпіліс.",
+      "caption_en": "Domain legal calculators module in Serpilis.",
+      "tags": [
+        "serpilis",
+        "calculators"
+      ],
+      "project": "serpilis",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "pai-atlas-constellation",
+      "path": "/media/pai/atlas-constellation.png",
+      "title": "PAI: Atlas spatial constellation view",
+      "alt_ru": "Пространственный центр управления Atlas в составе PAI: граф созвездия проектов и связей.",
+      "alt_en": "Atlas spatial command center in PAI: constellation graph of ecosystem nodes.",
+      "caption_ru": "Пространственное представление экосистемы в Atlas (Constellation View).",
+      "caption_en": "Spatial constellation view of the PAI ecosystem in Atlas.",
+      "tags": [
+        "pai",
+        "atlas"
+      ],
+      "project": "pai",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "mathparser-paired-sums",
+      "path": "/media/mathematical-parser/paired-sums.png",
+      "title": "MathParser: paired sums concept node",
+      "alt_ru": "Узел «Парные суммы» в графе MathParser.",
+      "alt_en": "Paired Sums concept node in the MathParser graph.",
+      "caption_ru": "Карточка концептуального узла «Парные суммы» в закрытой исследовательской версии MathParser.",
+      "caption_en": "Paired Sums concept node in the closed-source MathParser research workspace.",
+      "tags": [
+        "mathematical-parser",
+        "node"
+      ],
+      "project": "mathematical-parser",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "mathparser-finite-lists-node",
+      "path": "/media/mathematical-parser/finite-lists-node.png",
+      "title": "MathParser: finite lists and structural view",
+      "alt_ru": "Структурный вид и узел конечных списков в MathParser.",
+      "alt_en": "Finite lists node and structural graph view in MathParser.",
+      "caption_ru": "Узел конечных списков и структурный вид графа переходов в MathParser.",
+      "caption_en": "Finite lists node and structural transition view in MathParser.",
+      "tags": [
+        "mathematical-parser",
+        "structural"
+      ],
+      "project": "mathematical-parser",
+      "uploadedAt": "2026-12-07T10:00:00.000Z"
     }
   ],
   "slots": [

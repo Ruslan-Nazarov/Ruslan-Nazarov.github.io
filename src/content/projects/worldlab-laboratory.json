@@ -1,0 +1,43 @@
+{
+  "id": "worldlab-laboratory",
+  "slug": "worldlab-laboratory",
+  "publish": true,
+  "ready_ru": true,
+  "ready_en": true,
+  "title_ru": "LAboratoRY — WorldLab (Лаборатория миров)",
+  "title_en": "LAboratoRY — WorldLab",
+  "summary_ru": "Локальная настольная среда междисциплинарного моделирования с шестью взаимосвязанными лабораториями, ветвлением детерминированных сценариев и строгим разграничением эпистемических статусов.",
+  "summary_en": "A local-first desktop multi-disciplinary modeling environment with six interconnected laboratories, deterministic world branching, and strict epistemic labeling.",
+  "body_ru": "## Назначение и постановка задачи\n\n**LAboratoRY (WorldLab `v1.1.0`)** — исследовательский и образовательный прототип настольной студии моделирования. В большинстве учебных и аналитических программ исторические факты, математические уравнения и гипотезы ИИ смешиваются в одном слое без указания происхождения. LAboratoRY решает эту проблему через **строгие эпистемические границы (`ADR-005`)**: каждая модель, историческая карточка и ответ ИИ несут явный статус и детерминированную линию симуляции.\n\n## Архитектура и шесть лабораторий\n\n- **Стек:** Electron 45, React 18, TypeScript, Vite 7.\n- **Хранение (`ADR-001`):** встроенный `node:sqlite` с атомарными снимками `VACUUM INTO` и переносимыми архивами `.worldlab` (`fflate`, защита от Zip Slip, path traversal и XSS).\n- **Безопасный математический движок (`ADR-003`):** собственный AST-парсер `ExpressionEngine` без `eval` и `new Function`.\n- **Физика и системы (`ADR-004`):** симплектический интегратор Верле и расчёт электрических цепей Кирхгофа/Ома.\n- **Шесть лабораторий:** «Живой город» (балансовый инвариант `Δ = 0`), «Закономерности» (цепи Маркова, байесовские обновления, SIR, клеточные автоматы), «Физический театр», «Машина эпох» (1900, 1950, 1980, 2000, 2001 с библиографическими ссылками), «Атлас мысли» и «Школа ИИ» (`studentEngine.ts` + опциональный `llmBridge.ts` с явным согласием пользователя).\n\n[[media:worldlab-laboratory-workspace]]\n\n[[media:worldlab-laboratory-simulation]]\n\n## Стадия готовности, проверка и ограничения\n\n- **Стадия:** функциональный прототип / настольная сборка `v1.1.0` (не коммерческий продукт; Windows-сборка является неподписанной сборкой разработчика).\n- **Техническая проверка:** пройдено `25/25` модульных и интеграционных тестов Vitest по 5 наборам (`archive-security`, `core-simulation`, `cross-lab`, `modules-math`, `world-research`), `npm run build` (`tsc` + `vite build` + `tsc -p tsconfig.desktop.json`) завершён без ошибок, проверены Windows-упаковка (`electron-builder`) и smoke-сценарии Playwright. Эти тесты подтверждают корректность программных инвариантов, но **не являются доказательством педагогической или пользовательской эффективности** в реальном учебном процессе.\n- **Ограничения:** внешний платный LLM API (`llmBridge.ts`), установка/удаление NSIS на чистой ВМ и долгосрочные учебные эффекты не тестировались; основной интерфейс и руководство пользователя выполнены на русском языке.\n\n## Авторский вклад и реализация ИИ-агентами\n\n- **Автор (Руслан Назаров — AI Product Architect & Researcher):** спроектировал 6-лабораторную архитектуру, модель эпистемических статусов (`ADR-001`–`ADR-005`), требования к историческим источникам (`SOURCES_AND_LICENSES.md`) и провёл приёмку `v1.0.0`/`v1.1.0`.\n- **ИИ-агенты:** реализация на TypeScript/React, AST `ExpressionEngine`, симплектический интегратор Верле, SQLite/ZIP-хранение и тестовые наборы выполнены ИИ-агентами кодирования по авторским спецификациям.\n\n## Репозиторий и лицензия\n\n- **Публичный репозиторий (MIT):** https://github.com/Ruslan-Nazarov/worldlab-laboratory",
+  "body_en": "## Purpose and Problem Statement\n\n**LAboratoRY (WorldLab `v1.1.0`)** is a desktop research and educational modeling prototype. In conventional simulation software, empirical facts, mathematical equations, and speculative AI explanations appear in the same visual layer without provenance. LAboratoRY addresses this by enforcing **strict epistemic boundaries (`ADR-005`)** inside a unified `WorkspaceShell`, where every model, historical card, and AI output carries an explicit epistemic status and deterministic seed lineage.\n\n## Architecture and Six Laboratories\n\n- **Stack:** Electron 45, React 18, TypeScript, Vite 7.\n- **Persistence (`ADR-001`):** Node.js built-in `node:sqlite` with `VACUUM INTO` atomic snapshots and portable `.worldlab` ZIP archives (`fflate`, hardened against Zip Slip, path traversal, and XSS).\n- **Safe Math Engine (`ADR-003`):** Custom AST-based `ExpressionEngine` with zero `eval` or `new Function` execution.\n- **Physics & Systems (`ADR-004`):** Symplectic Verlet integrator and Kirchhoff/Ohm electrical circuits.\n- **Six Laboratories:** Living City (`Δ = 0` monetary balance invariant), Patterns (CSV modeling, Markov chains, Bayesian updates, SIR, cellular automata), Physics Theater, Epoch Machine (1900, 1950, 1980, 2000, 2001 grounded in `SOURCES_AND_LICENSES.md`), Atlas of Thought, and AI School (`studentEngine.ts` + optional `llmBridge.ts` with explicit per-origin consent).\n\n[[media:worldlab-laboratory-workspace]]\n\n[[media:worldlab-laboratory-simulation]]\n\n## Readiness Stage, Verification & Limitations\n\n- **Readiness Stage:** Functional desktop prototype `v1.1.0` (not a finished commercial product; Windows builds are unsigned developer builds).\n- **Technical Verification:** `25/25` Vitest unit and integration tests passing across 5 suites (`archive-security`, `core-simulation`, `cross-lab`, `modules-math`, `world-research`), `npm run build` exits `0`, and Windows packaging (`electron-builder`) plus Playwright smoke tests were verified. Technical tests confirm software invariants, **not** longitudinal classroom or user efficacy.\n- **Limitations:** Live paid external LLM APIs (`llmBridge.ts`), clean-VM NSIS installation/uninstallation, and classroom learning outcomes have not been evaluated; primary UI and user guide are in Russian.\n\n## Author Role & AI-Agent Attribution\n\n- **Author (Ruslan Nazarov — AI Product Architect & Researcher):** Conceived the 6-laboratory architecture, defined the epistemic status model (`ADR-001`–`ADR-005`), curated historical source requirements (`SOURCES_AND_LICENSES.md`), and directed `v1.0.0`/`v1.1.0` QA acceptance.\n- **AI Coding Agents:** TypeScript/React implementation, AST `ExpressionEngine`, symplectic Verlet integrator, SQLite/ZIP persistence, and Vitest/Playwright test suites were implemented by AI coding agents under author specifications.\n\n## Repository & License\n\n- **Public Repository (MIT):** https://github.com/Ruslan-Nazarov/worldlab-laboratory",
+  "editorialStatus": "final",
+  "relatedProjects": [
+    "school-of-discovery-heureka",
+    "papanda"
+  ],
+  "relatedPublications": [
+    "theses-2020-2026"
+  ],
+  "tags": [
+    "Research",
+    "Learning",
+    "Experiments"
+  ],
+  "featured": true,
+  "heroImage": "",
+  "gallery": [],
+  "links": [
+    {
+      "label_ru": "Репозиторий worldlab-laboratory (GitHub)",
+      "label_en": "worldlab-laboratory repository (GitHub)",
+      "url": "https://github.com/Ruslan-Nazarov/worldlab-laboratory"
+    }
+  ],
+  "status": "active",
+  "order": 2,
+  "statusLabel_ru": "Прототип v1.1.0",
+  "statusLabel_en": "Prototype v1.1.0",
+  "license": "MIT",
+  "byline_ru": "Руслан Назаров · AI Product Architect & Researcher",
+  "byline_en": "Ruslan Nazarov · AI Product Architect & Researcher"
+}

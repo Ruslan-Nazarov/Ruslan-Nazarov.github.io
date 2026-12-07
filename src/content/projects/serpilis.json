@@ -1,0 +1,34 @@
+{
+  "id": "serpilis",
+  "slug": "serpilis",
+  "publish": true,
+  "ready_ru": true,
+  "ready_en": true,
+  "title_ru": "Серпіліс (Serpilis) — AI-Native Legal Workspace",
+  "title_en": "Serpilis — AI-Native Legal Workspace",
+  "summary_ru": "Публичный архитектурный кейс закрытой системы: AI-native юридическое рабочее пространство (R3) с интеграцией Microsoft Word 2007, проверкой правовых ссылок и трёхрежимной маршрутизацией приватности.",
+  "summary_en": "Public architectural case study of a closed-source system: an AI-native legal workspace (R3) with Microsoft Word 2007 integration, automated legal citation verification, and 3-mode privacy routing.",
+  "body_ru": "> **Публичный архитектурный кейс (закрытая система).** Исходный код, специализированные юридические корпуса и внутренние интеграции намеренно не публикуются.\n\n## Постановка задачи и архитектурная идея\n\nЗамена привычных офисных инструментов (таких как Microsoft Word 2007) в юридической практике создаёт высокий барьер внедрения, а прямая отправка чувствительных клиентских документов в облачные LLM несёт серьёзные риски конфиденциальности. **Серпіліс** оборачивает существующий юридический рабочий процесс **трёхрежимным ИИ-шлюзом, автоматической проверкой правовых ссылок (`legal_verifier`) и строгими шлюзами приватности с подтверждением человеком**, без автосохранения и незаметного изменения клиентских документов.\n\n## Архитектура системы\n\n- **Настольное ядро:** C# WinForms (`MainWindow`, `LegalAIWindow`, `WordBridgeService`) + Windows OCR.\n- **Интеграция с Word 2007:** надстройка VBA/Ribbon XML (`LegalConsultant.dotm`), предоставляющая 9 предметных действий с сохранением целостности документа.\n- **Предметный стек Python:** `legal_workspace`, `legal_verifier 0.2.1`, `legal_findings_engine v2`, `legal_calculators`.\n- **Трёхрежимная маршрутизация ИИ:**\n  - *Режим 1 (Локальный RAG):* ноль внешних токенов; локальный поиск по историческим консультациям.\n  - *Режим 2 (Облако через AI Hub):* требует явного подтверждения пользователя перед прикреплением фрагментов Word.\n  - *Режим 3 (Аналитика):* агрегированный правовой мониторинг.\n\n[[media:serpilis-main]]\n\n[[media:serpilis-calculators]]\n\n## Проверенный объём, стадия и ограничения\n\n- **Стадия:** внутренняя закрытая система (`R3`), исходный код и правовые корпуса не публикуются (All Rights Reserved / закрытый контур).\n- **Техническая проверка:** проверена целостность `16 379` файлов; пройдено `30/30` тестов в живом Microsoft Word 2007 (`R3`) и `19/19` тестов в модуле `monitor`.\n- **Ограничения:** облачная интеграция Режима 2 на приёмке `R3` проверялась с тестовым клиентом `_FakeAIHub` (mock); эти технические проверки подтверждают работу интеграционного контура, а не юридическую безошибочность ответов моделей.\n\n## Авторский вклад и реализация ИИ-агентами\n\n- **Автор (Руслан Назаров — AI Product Architect & Researcher):** разработал предметную архитектуру, шлюзы приватности, спецификацию трёхрежимной маршрутизации и провёл приёмку в Word `R3`.\n- **ИИ-агенты:** программная реализация модулей C# WinForms, VBA/Ribbon и Python-стека велась с участием ИИ-агентов кодирования по авторским спецификациям.",
+  "body_en": "> **Public Architectural Case Study (Closed-Source System).** Source code, domain-specific legal corpora, and private workplace integrations are intentionally withheld.\n\n## Problem & Architectural Idea\n\nReplacing established office tools (such as Microsoft Word 2007) in legal practice creates high adoption friction, while sending sensitive client documents directly to cloud LLMs creates severe confidentiality risks. **Serpilis** wraps the existing legal workflow with a **3-mode AI gateway, automated legal citation verification (`legal_verifier`), and strict human-confirmed privacy gates**, without auto-saving or silently modifying client documents.\n\n## System Architecture\n\n- **Desktop Core:** C# WinForms (`MainWindow`, `LegalAIWindow`, `WordBridgeService`) + Windows OCR.\n- **Word 2007 Integration:** VBA/Ribbon XML (`LegalConsultant.dotm`) exposing 9 domain actions while preserving document integrity.\n- **Python Domain Stack:** `legal_workspace`, `legal_verifier 0.2.1`, `legal_findings_engine v2`, `legal_calculators`.\n- **3-Mode AI Routing:**\n  - *Mode 1 (Local RAG):* Zero external tokens; local retrieval over historical consultations.\n  - *Mode 2 (Cloud via AI Hub):* Requires explicit user confirmation before attaching Word fragments.\n  - *Mode 3 (Analytics):* Aggregated legal monitoring.\n\n[[media:serpilis-main]]\n\n[[media:serpilis-calculators]]\n\n## Verified Scope, Readiness & Limitations\n\n- **Readiness Stage:** Internal closed-source system (`R3`); source code and domain legal corpora remain unpublished.\n- **Technical Verification:** `16,379` files integrity-checked; `30/30` tests verified in live Microsoft Word 2007 (`R3`); `19/19` tests in `monitor`.\n- **Limitations:** Mode 2 cloud integration during `R3` acceptance was tested against `_FakeAIHub` (mock client); technical verification confirms integration reliability rather than legal accuracy of model outputs.\n\n## Author Role & AI-Agent Attribution\n\n- **Author (Ruslan Nazarov — AI Product Architect & Researcher):** Designed the domain architecture, privacy gates, 3-mode routing specification, and led Word `R3` acceptance.\n- **AI Coding Agents:** C# WinForms, VBA/Ribbon, and Python domain modules were implemented with AI coding agents under author specifications.",
+  "editorialStatus": "final",
+  "relatedProjects": [
+    "ai-hub",
+    "pai"
+  ],
+  "relatedPublications": [],
+  "tags": [
+    "AI",
+    "Personal tool"
+  ],
+  "featured": true,
+  "heroImage": "",
+  "gallery": [],
+  "links": [],
+  "status": "active",
+  "order": 7,
+  "statusLabel_ru": "Закрытый кейс (R3)",
+  "statusLabel_en": "Closed case study (R3)",
+  "license": "Closed-Source Case Study",
+  "byline_ru": "Руслан Назаров · AI Product Architect & Researcher",
+  "byline_en": "Ruslan Nazarov · AI Product Architect & Researcher"
+}

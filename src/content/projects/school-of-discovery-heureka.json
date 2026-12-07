@@ -1,0 +1,42 @@
+{
+  "id": "school-of-discovery-heureka",
+  "slug": "school-of-discovery-heureka",
+  "publish": true,
+  "ready_ru": true,
+  "ready_en": true,
+  "title_ru": "Heureka — School of Discovery (Школа открытий)",
+  "title_en": "Heureka — School of Discovery",
+  "summary_ru": "Интерактивная среда научного открытия, где человек и ИИ-агент («слепой учёный») исследуют физические законы 5 исторических эпох (1600–1905) за эпистемическим и историческим файрволом без спойлеров из учебников.",
+  "summary_en": "An interactive scientific discovery environment where a human researcher and an AI 'Blind Scientist' uncover physical laws across 5 historical eras (1600–1905) behind an epistemic and historical firewall without textbook spoilers.",
+  "body_ru": "## Назначение и постановка задачи\n\n**Heureka (School of Discovery `v1.0.0`)** — прототип среды научного исследования для изучения физики через замеры зашумлённых приборов, предрегистрацию гипотез и исторические ограничения. В обычных образовательных симуляциях LLM воспроизводят готовые формулы из обучающей выборки вместо моделирования научного поиска. Heureka помещает и пользователя, и ИИ-агента (`BlindScientistAgent`) за **эпистемический и исторический файрвол (`HistoryFirewall`)**: физический движок вычисляет скрытое истинное состояние, приборы возвращают замеры с реалистичным шумом и погрешностями, а гипотезы фиксируются SHA-256 до запуска эксперимента.\n\n## Архитектура и разделение слоёв\n\n- **Рабочие симуляции (`Discovery.Physics`, `Discovery.Instruments`, `Discovery.History`):** детерминированный ODE-движок (RK4 + Эрмит) для 24 экспериментов (`E01–E24`: механика, оптика, термодинамика, электромагнетизм, ранняя квантовая физика и теория относительности) и 11-экранная мастерская на WPF (.NET 10) с процедурной 2.5D/3D-графикой и WAV-звуком.\n- **Экспериментальные агентные механизмы (`Discovery.Agents`):** офлайн-агент `BlindScientistAgent` (отбор моделей по BIC + SHA-256 предрегистрация), `ScientificDebateCoordinator`, `AgentBenchmarkRunner` и опциональный `LlmResearcherAdapter`.\n- **Хранение:** SQLite WAL (`Microsoft.Data.Sqlite`).\n\n[[media:heureka-screen-00]]\n\n[[media:heureka-e01-workshop]]\n\n[[media:heureka-screen-02]]\n\n## Стадия готовности, проверка и ограничения\n\n- **Стадия:** завершённый прототип `v1.0.0` (активная разработка приостановлена; не коммерческий продукт и **не открытое ПО** — распространяется под лицензией **All Rights Reserved** с отдельными уведомлениями для сторонних компонентов в `THIRD_PARTY_NOTICES.md` и `SBOM.json`).\n- **Техническая проверка:** пройдено `42/42` тестов xUnit (`Discovery.sln`), валидатор пакета `validate_package.py` подтвердил `13` документов, `24` эксперимента, `5` схем и `6` научных проверок; точность модели маятника сверена в пределах `0.0171%` с независимой эталонной моделью на Python; на контролируемом бенчмарке `B01` (`20` случайных сидов) агент показал `100%` восстановление зависимости $\\sqrt{L}$ и `0%` ложных открытий (`11.2x` ниже MAE по сравнению со случайным базовым уровнем). Эти результаты относятся к контролируемым техническим бенчмаркам и **не доказывают педагогическую эффективность** для живых студентов.\n- **Ограничения:** полевые испытания в классах и живые дебаты с платными внешними LLM не проводились; основной интерфейс и спецификации (`00..11_*.md`) выполнены на русском языке; установщик Windows (`DiscoverySetup.exe`) не подписан.\n\n## Авторский вклад и реализация ИИ-агентами\n\n- **Автор (Руслан Назаров — AI Product Architect & Researcher):** разработал концепцию «слепого учёного» и `HistoryFirewall`, подготовил полный пакет спецификаций (`00_PRODUCT_SPEC.md`–`11_RISKS_AND_KPIS.md`) и провёл приёмку `v1.0.0`.\n- **ИИ-агенты:** реализация на C#/.NET 10, физические модули RK4, процедурный рендеринг/аудио и тесты xUnit выполнены ИИ-агентами кодирования по авторским спецификациям.\n\n## Репозиторий и лицензия\n\n- **Публичный репозиторий (All Rights Reserved):** https://github.com/Ruslan-Nazarov/school-of-discovery-heureka",
+  "body_en": "## Purpose and Problem Statement\n\n**Heureka (School of Discovery `v1.0.0`)** is a desktop scientific discovery prototype where learners and AI agents investigate physical phenomena through noisy instrument measurements, pre-registered hypotheses, and historical constraints. Instead of allowing LLMs to recite textbook laws from pretraining memory, Heureka places both the user and `BlindScientistAgent` behind an **epistemic and historical firewall (`HistoryFirewall`)**: the physics engine computes hidden ground truth, instruments return noisy measurements with error bars, and hypotheses must be SHA-256 pre-registered before running experiments.\n\n## Architecture and Separation of Layers\n\n- **Working Simulations (`Discovery.Physics`, `Discovery.Instruments`, `Discovery.History`):** Deterministic RK4 + Hermite ODE engine across 24 experiments (`E01–E24`: mechanics, optics, thermodynamics, electromagnetism, early quantum/relativity) and an 11-screen WPF workshop (.NET 10) with procedural 2.5D/3D visuals and PCM WAV audio.\n- **Experimental Agentic Mechanisms (`Discovery.Agents`):** Offline `BlindScientistAgent` (BIC model selection + SHA-256 pre-registration), `ScientificDebateCoordinator`, `AgentBenchmarkRunner`, and optional `LlmResearcherAdapter`.\n- **Storage:** SQLite WAL (`Microsoft.Data.Sqlite`).\n\n[[media:heureka-screen-00]]\n\n[[media:heureka-e01-workshop]]\n\n[[media:heureka-screen-02]]\n\n## Readiness Stage, Verification & Limitations\n\n- **Readiness Stage:** Completed `v1.0.0` prototype (active development paused; not a commercial product and **not open-source software** — published under **All Rights Reserved**, with third-party notices in `THIRD_PARTY_NOTICES.md` and `SBOM.json`).\n- **Technical Verification:** `42/42` xUnit tests passing (`Discovery.sln`); `validate_package.py` passed (`13` documents, `24` experiments, `5` schemas, `6` scientific checks); pendulum model verified within `0.0171%` against an independent Python reference model; on controlled benchmark `B01` (`20` random seeds), the offline agent achieved `100%` recovery of $\\sqrt{L}$ scaling and `0%` false discoveries (`11.2x` lower MAE than random baseline). These results verify controlled technical benchmarks and do **not** prove longitudinal pedagogical efficacy.\n- **Limitations:** Live classroom trials and external paid LLM debates have not been conducted; primary UI and specifications (`00..11_*.md`) are in Russian; Windows installer is unsigned.\n\n## Author Role & AI-Agent Attribution\n\n- **Author (Ruslan Nazarov — AI Product Architect & Researcher):** Conceived the 'Blind Scientist' and `HistoryFirewall` methodology, authored the full specification suite (`00_PRODUCT_SPEC.md`–`11_RISKS_AND_KPIS.md`), and led `v1.0.0` QA acceptance.\n- **AI Coding Agents:** C#/.NET 10 implementation, RK4 physics modules, procedural rendering/audio, and xUnit test suite were implemented by AI coding agents under author specifications.\n\n## Repository & License\n\n- **Public Repository (All Rights Reserved):** https://github.com/Ruslan-Nazarov/school-of-discovery-heureka",
+  "editorialStatus": "final",
+  "relatedProjects": [
+    "worldlab-laboratory"
+  ],
+  "relatedPublications": [
+    "theses-2020-2026"
+  ],
+  "tags": [
+    "Research",
+    "Experiments",
+    "Agents"
+  ],
+  "featured": true,
+  "heroImage": "",
+  "gallery": [],
+  "links": [
+    {
+      "label_ru": "Репозиторий school-of-discovery-heureka (GitHub)",
+      "label_en": "school-of-discovery-heureka repository (GitHub)",
+      "url": "https://github.com/Ruslan-Nazarov/school-of-discovery-heureka"
+    }
+  ],
+  "status": "paused",
+  "order": 3,
+  "statusLabel_ru": "Прототип v1.0.0 (приостановлен)",
+  "statusLabel_en": "Prototype v1.0.0 (paused)",
+  "license": "All Rights Reserved",
+  "byline_ru": "Руслан Назаров · AI Product Architect & Researcher",
+  "byline_en": "Ruslan Nazarov · AI Product Architect & Researcher"
+}

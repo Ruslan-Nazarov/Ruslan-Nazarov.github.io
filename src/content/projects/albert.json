@@ -4,22 +4,36 @@
   "publish": true,
   "ready_ru": true,
   "ready_en": true,
-  "title_ru": "Albert",
-  "title_en": "Albert",
-  "summary_ru": "Менеджер локальных приложений и серверов для Windows: запуск, журналы и сведения о ресурсах в одном окне.",
-  "summary_en": "A Windows manager for local applications and servers, with launch controls, logs and resource information in one window.",
-  "body_ru": "## Назначение\n\nAlbert собирает управление локальными приложениями и серверами в одном окне. Он помогает следить за запущенными программами и обращаться к их журналам.\n\n## Возможности\n\n- Управление запуском локальных приложений и серверов.\n- Просмотр журналов и сведений об используемых ресурсах.\n- Работа в системном трее.\n\nРаньше приложение называлось ProcessDock.\n\n## Доступ\n\nПриложение развивается локально для Windows. Публичная сборка и открытый репозиторий пока не представлены.",
-  "body_en": "## Purpose\n\nAlbert brings local applications and servers into one window. It helps keep track of running programs and inspect their logs.\n\n## Features\n\n- Launch controls for local applications and servers.\n- Logs and resource information.\n- Operation from the system tray.\n\nThe application was previously called ProcessDock.\n\n## Availability\n\nThe application is developed locally for Windows. A public build and source repository are not yet available.",
-  "editorialStatus": "editorial_summary",
-  "relatedProjects": [],
+  "title_ru": "Albert (App Center)",
+  "title_en": "Albert (App Center)",
+  "summary_ru": "Детерминированный центр локальных приложений и серверов для Windows 11 на базе именованных Windows Job Objects (без kill-on-close) и безопасного протокола агентного обслуживания.",
+  "summary_en": "A deterministic Windows 11 desktop App Center for managing local servers and applications without console clutter, using named Windows Job Objects and safe agent-assisted maintenance.",
+  "body_ru": "## Назначение и постановка задачи\n\n**Albert (`v1.0+`, ранее `ProcessDock`)** — центр управления локальными сервисами (FastAPI, Node.js, Python, batch-точки входа) для Windows 11. Запуск десятков локальных серверов вручную создаёт россыпь консольных окон и конфликты портов, а выход из обычного менеджера процессов часто аварийно обрывает фоновые службы. Albert организует сервисы вокруг **именованных Windows Job Objects без `kill-on-close`**, сохраняя работающие процессы при перезапуске менеджера, и отделяет системную телеметрию ПК в отдельное приложение (`StateDesk`).\n\n## Архитектура и возможности\n\n- **Стек:** Python 3.12, PySide6 (`PySide6-Essentials`), SQLite, системный трей.\n- **Изоляция процессов:** именованные Windows Job Objects отслеживают дочерние процессы и позволяют безопасно выходить с сохранением работающих служб (*«Оставить службы запущенными и выйти»*).\n- **Проверки состояния:** периодические проверки PID, TCP-портов и HTTP-готовности с ограниченным автовосстановлением и пакетами диагностики.\n- **Протокол обслуживания (`maintenance_request.py`):** позволяет ИИ-агентам или скриптам сборки ставить обновления в контролируемую очередь; Albert дожидается корректной остановки, обновляет файлы, проверяет запуск и автоматически откатывает изменения при сбое.\n- **Обнаружение приложений (`app_discovery.py`):** сканирует каталоги из `ALBERT_DISCOVERY_ROOTS` без автозапуска.\n\n[[media:albert-overview]]\n\n[[media:albert-maintenance]]\n\n## Стадия готовности, проверка и ограничения\n\n- **Стадия:** рабочий локальный инструмент ежедневного использования `v1.0+` (экспортирован в публичный репозиторий по строгому белому списку с демонстрационным `config.example.json`; **не открытое ПО** — распространяется под лицензией **All Rights Reserved**; зависимости `PySide6-Essentials`, `shiboken6` и `pystray` подключаются динамически под **LGPLv3** согласно `THIRD_PARTY_NOTICES.md`).\n- **Техническая проверка:** изолированный прогон `39` тестовых модулей (`329/329` PASS при `QT_QPA_PLATFORM=offscreen`), проверяющий жизненный цикл процессов, Windows Job Objects, миграции конфигурации, диагностику журналов, логику отката обслуживания и Unicode-запуск.\n- **Ограничения:** привязан к Windows 11 (Win32 Job Objects); процессы, запущенные извне, требуют явного обнаружения; основной интерфейс выполнен на русском языке.\n\n## Авторский вклад и реализация ИИ-агентами\n\n- **Автор (Руслан Назаров — AI Product Architect & Researcher):** спроектировал операционную модель, отделил телеметрию ПК (`StateDesk`) от жизненного цикла приложений (`Albert`), определил правила безопасности и отката `maintenance_request.py` и провёл приёмочное тестирование.\n- **ИИ-агенты:** реализация на Python/PySide6, привязки Win32 Job Objects и изолированные тестовые стенды выполнены ИИ-агентами кодирования по авторским спецификациям.\n\n## Репозиторий и лицензия\n\n- **Публичный репозиторий (All Rights Reserved):** https://github.com/Ruslan-Nazarov/albert-app-center",
+  "body_en": "## Purpose and Problem Statement\n\n**Albert (`v1.0+`, formerly `ProcessDock`)** is a Windows 11 desktop App Center for launching, monitoring, and maintaining local developer services (FastAPI, Node.js, Python, batch entry points). Running dozens of local servers manually spawns scattered console windows and causes port conflicts, while exiting a naive process manager terminates background services. Albert organizes local services around **named Windows Job Objects without `kill-on-close`**, preserving running services across manager restarts while decoupling system-wide PC telemetry into a separate companion app (`StateDesk`).\n\n## Architecture and Features\n\n- **Stack:** Python 3.12, PySide6 (`PySide6-Essentials`), SQLite, system tray.\n- **Process Isolation:** Named Windows Job Objects keep child processes tracked and survive manager exit (*'Leave services running and exit'*).\n- **Health & Readiness:** Periodic PID, TCP port, and HTTP readiness probes with bounded auto-recovery and structured diagnostic packets.\n- **Maintenance Protocol (`maintenance_request.py`):** Allows AI coding agents or build scripts to queue verified updates; Albert waits for graceful shutdown, swaps files, verifies startup, and rolls back automatically on failure.\n- **Configurable Discovery (`app_discovery.py`):** Scans directories configured via `ALBERT_DISCOVERY_ROOTS` without auto-executing entry points.\n\n[[media:albert-overview]]\n\n[[media:albert-maintenance]]\n\n## Readiness Stage, Verification & Limitations\n\n- **Readiness Stage:** Active daily-use Windows 11 local tool `v1.0+` (exported via strict whitelist with fictional `config.example.json`; **not open-source software** — published under **All Rights Reserved**; `PySide6-Essentials`, `shiboken6`, and `pystray` are dynamically linked under **LGPLv3** as documented in `THIRD_PARTY_NOTICES.md`).\n- **Technical Verification:** Isolated test suite (`39` modules, `329/329` passing under `QT_QPA_PLATFORM=offscreen`) verifying process lifecycle, Windows Job Object tracking, configuration migrations, log diagnostics, maintenance rollback, and Unicode bootstrap.\n- **Limitations:** Windows 11 specific (Win32 Job Objects); externally spawned processes require explicit discovery/adoption; primary UI is in Russian.\n\n## Author Role & AI-Agent Attribution\n\n- **Author (Ruslan Nazarov — AI Product Architect & Researcher):** Designed the operational model, decoupled PC telemetry (`StateDesk`) from app lifecycle (`Albert`), defined `maintenance_request.py` safety/rollback rules, and directed acceptance testing.\n- **AI Coding Agents:** Python/PySide6 implementation, Win32 Job Object bindings, and isolated test harnesses were implemented by AI coding agents under author specifications.\n\n## Repository & License\n\n- **Public Repository (All Rights Reserved):** https://github.com/Ruslan-Nazarov/albert-app-center",
+  "editorialStatus": "final",
+  "relatedProjects": [
+    "pai",
+    "ai-hub"
+  ],
   "relatedPublications": [],
-  "tags": [],
-  "featured": false,
+  "tags": [
+    "Personal tool"
+  ],
+  "featured": true,
   "heroImage": "",
   "gallery": [],
-  "links": [],
+  "links": [
+    {
+      "label_ru": "Репозиторий albert-app-center (GitHub)",
+      "label_en": "albert-app-center repository (GitHub)",
+      "url": "https://github.com/Ruslan-Nazarov/albert-app-center"
+    }
+  ],
   "status": "active",
-  "order": 21,
-  "statusLabel_ru": "Локальный проект",
-  "statusLabel_en": "Local project"
+  "order": 6,
+  "statusLabel_ru": "Активный инструмент v1.0+",
+  "statusLabel_en": "Active tool v1.0+",
+  "license": "All Rights Reserved",
+  "byline_ru": "Руслан Назаров · AI Product Architect & Researcher",
+  "byline_en": "Ruslan Nazarov · AI Product Architect & Researcher"
 }

@@ -1,0 +1,41 @@
+{
+  "id": "ai-hub",
+  "slug": "ai-hub",
+  "publish": true,
+  "ready_ru": true,
+  "ready_en": true,
+  "title_ru": "AI Hub — Fail-Closed LLM Gateway",
+  "title_en": "AI Hub — Fail-Closed LLM Gateway",
+  "summary_ru": "Персональный fail-closed LLM-шлюз (Desktop v0.3.2 + Cloud v0.4.2) для централизованного управления ключами, квотами токенов, потолками затрат, идемпотентностью запросов и классификацией приватности.",
+  "summary_en": "A deterministic, fail-closed personal AI gateway (Desktop v0.3.2 + Cloud v0.4.2) for quota protection, atomic cost accounting, idempotent request routing, and privacy classification.",
+  "body_ru": "## Назначение и постановка задачи\n\n**AI Hub (`Desktop v0.3.2` + `Cloud v0.4.1/v0.4.2`)** — инфраструктурный шлюз, централизующий API-ключи LLM, дневные квоты токенов, финансовые лимиты и маршрутизацию моделей за единым контуром управления. При параллельном запуске 20+ локальных и веб-приложений против платных или лимитированных API (OpenAI Responses API, GigaChat) повторные попытки по таймауту и гонки запросов создают риск незаметного исчерпания квоты или непредвиденных списаний. AI Hub применяет принцип **fail-closed**: при любой неопределённости состояния квоты, оценки токенов или идемпотентности запрос блокируется.\n\n## Архитектура (Desktop + Cloud)\n\n- **Desktop Gateway (`desktop/`):** Python 3.12, FastAPI (`127.0.0.1:8765`), SQLite WAL (`BEGIN IMMEDIATE`), Windows `keyring`, системный трей `pystray`, прогнозирование исчерпания квот и адаптеры OpenAI + GigaChat (OAuth2 `RqUID`, TLS root CA). Поддерживает переключение режимов `MOCK` / `REAL` по 5-шаговому протоколу `safe_switch_mode`.\n- **Cloud Gateway (`cloud/`):** TypeScript, Cloudflare Workers, SQLite Durable Objects (`AiHubLedgerDO` с `transactionSync` для атомарного `atomicReserve`), регулярная сверка по расписанию (`*/15 * * * *`) с OpenAI Organization Usage & Costs API.\n- **Идемпотентность и приватность:** возвращает `409 IDEMPOTENCY_UNCERTAIN` при неоднозначном повторе, по умолчанию устанавливает `store: false`, маршрутизирует семантические профили (`ai-fast`, `ai-smart`, `ai-math`, `ai-text`) с границами `public`, `internal`, `personal`, `confidential`.\n\n[[media:ai-hub-dashboard]]\n\n## Стадия готовности, проверка и ограничения\n\n- **Стадия:** функциональный инфраструктурный прототип `Desktop v0.3.2` / `Cloud v0.4.2` (не коммерческий продукт и **не открытое ПО** — распространяется под лицензией **All Rights Reserved**; сторонние Python/npm-зависимости сохраняют свои лицензии).\n- **Техническая проверка:** Desktop: `55/55` тестов `pytest` (на базе `guard.example.json` и mock-адаптеров); Cloud: `tsc --noEmit` (`Exit 0`) и `27/27` тестов Vitest/Miniflare, включая **стресс-тест из 105 конкурентных резервирований** с нулевым перерасходом квоты. Тесты проверяют устойчивость протокола в mock/Miniflare-среде и не заменяют длительный аудит в продакшене.\n- **Ограничения:** шлюз не защищает от утечки ключа, если клиент обращается к провайдеру напрямую в обход шлюза (такой обход выявляется только при периодической сверке); `/v1/chat/completions` ограничен при `strict_chat_completions_mode: true`; основной интерфейс ориентирован на русский язык.\n\n## Авторский вклад и реализация ИИ-агентами\n\n- **Автор (Руслан Назаров — AI Product Architect & Researcher):** сформулировал модель финансовой безопасности fail-closed (`M-08`), спецификации идемпотентности и переключения режимов, политики приватности и провёл многоэтапную приёмку (`v0.3.x`–`v0.4.x`).\n- **ИИ-агенты:** программная реализация, логика Durable Object, адаптеры провайдеров и автоматические тесты выполнены ИИ-агентами кодирования (Codex, Claude Code, Gemini) по строгим архитектурным спецификациям.\n\n## Репозиторий и лицензия\n\n- **Публичный репозиторий (All Rights Reserved):** https://github.com/Ruslan-Nazarov/ai-hub",
+  "body_en": "## Purpose and Problem Statement\n\n**AI Hub (`Desktop v0.3.2` + `Cloud v0.4.1/v0.4.2`)** is a personal AI infrastructure gateway that centralizes LLM API keys, daily token quotas, cost ceilings, and model routing behind a single fail-closed control plane. When running 20+ AI-enabled desktop and web applications against metered or free-tier LLM APIs (OpenAI Responses API, GigaChat), parallel requests and timeout retries risk silent quota exhaustion and unexpected billing. AI Hub enforces a **fail-closed** rule: any uncertainty in quota state, token estimation, or idempotency blocks the request.\n\n## Architecture (Desktop + Cloud)\n\n- **Desktop Gateway (`desktop/`):** Python 3.12, FastAPI (`127.0.0.1:8765`), SQLite WAL (`BEGIN IMMEDIATE`), Windows `keyring`, `pystray` system tray, walk-forward quota depletion forecasting, and OpenAI + GigaChat adapters (OAuth2 `RqUID`, TLS root CA). Supports `MOCK` vs `REAL` mode switching via a 5-step `safe_switch_mode` protocol.\n- **Cloud Gateway (`cloud/`):** TypeScript, Cloudflare Workers, SQLite-backed Durable Objects (`AiHubLedgerDO` with `transactionSync` for `atomicReserve`), and scheduled Cron reconciliation (`*/15 * * * *`) against OpenAI Organization Usage & Costs APIs.\n- **Idempotency & Privacy:** Returns `409 IDEMPOTENCY_UNCERTAIN` on ambiguous retry/timeout states, enforces `store: false` by default, and maps virtual profiles (`ai-fast`, `ai-smart`, `ai-math`, `ai-text`) across `public`, `internal`, `personal`, and `confidential` privacy boundaries.\n\n[[media:ai-hub-dashboard]]\n\n## Readiness Stage, Verification & Limitations\n\n- **Readiness Stage:** Functional infrastructure prototype `Desktop v0.3.2` / `Cloud v0.4.2` (not a finished commercial product and **not open-source software** — published under **All Rights Reserved**; third-party Python/npm dependencies retain their own licenses).\n- **Technical Verification:** Desktop: `55/55` `pytest` tests passing (`guard.example.json`); Cloud: `tsc --noEmit` exits `0` and `27/27` Vitest/Miniflare tests passing, including **105 concurrent reservation stress tests** confirming zero over-allocation under `AiHubLedgerDO` `transactionSync`. These verify protocol behavior in mock/Miniflare environments rather than live commercial production.\n- **Limitations:** Does not prevent leakage if a client bypasses the gateway directly (detected only via periodic reconciliation); `/v1/chat/completions` remains restricted under `strict_chat_completions_mode: true`; primary UI documentation is in Russian.\n\n## Author Role & AI-Agent Attribution\n\n- **Author (Ruslan Nazarov — AI Product Architect & Researcher):** Formulated the fail-closed financial safety model (`M-08`), idempotency and mode-switching specifications, privacy classification policies, and conducted multi-stage acceptance testing (`v0.3.x`–`v0.4.x`).\n- **AI Coding Agents:** Software implementation, Durable Object ledger logic, provider adapters, and automated test suites were implemented by AI coding agents (Codex, Claude Code, Gemini) under strict architectural specifications and acceptance reviews.\n\n## Repository & License\n\n- **Public Repository (All Rights Reserved):** https://github.com/Ruslan-Nazarov/ai-hub",
+  "editorialStatus": "final",
+  "relatedProjects": [
+    "pai",
+    "albert",
+    "serpilis"
+  ],
+  "relatedPublications": [],
+  "tags": [
+    "AI",
+    "Personal tool"
+  ],
+  "featured": true,
+  "heroImage": "",
+  "gallery": [],
+  "links": [
+    {
+      "label_ru": "Репозиторий ai-hub (GitHub)",
+      "label_en": "ai-hub repository (GitHub)",
+      "url": "https://github.com/Ruslan-Nazarov/ai-hub"
+    }
+  ],
+  "status": "active",
+  "order": 5,
+  "statusLabel_ru": "Прототип v0.3.2 / v0.4.2",
+  "statusLabel_en": "Prototype v0.3.2 / v0.4.2",
+  "license": "All Rights Reserved",
+  "byline_ru": "Руслан Назаров · AI Product Architect & Researcher",
+  "byline_en": "Ruslan Nazarov · AI Product Architect & Researcher"
+}

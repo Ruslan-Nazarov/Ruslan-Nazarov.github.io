@@ -1,0 +1,37 @@
+{
+  "id": "comic-director",
+  "slug": "comic-director",
+  "publish": true,
+  "ready_ru": true,
+  "ready_en": true,
+  "title_ru": "Comic Director",
+  "title_en": "Comic Director",
+  "summary_ru": "Локальная 3D/2D настольная студия для создания комиксов, манги, вебтунов и аниматиков с неразрушающими слоями, экспортом в 10 форматов и режиссёрской ИИ-помощью с обязательным подтверждением человеком (AIProposal).",
+  "summary_en": "A local-first 3D/2D desktop comic, manga, webtoon, and animatic studio with non-destructive layers, 10-format export, and a human-in-the-loop AI director (AIProposal).",
+  "body_ru": "## Назначение и постановка задачи\n\n**Comic Director (`v1.0.0`)** — локальный прототип настольной студии для создания комиксов, манги, вертикальных вебтунов и аниматиков. Чисто генеративные ИИ-инструменты разрушают консистентность персонажей между кадрами и лишают автора контроля над постановкой, камерой, темпом и типографикой. Comic Director разделяет **3D-постановку** (скелетные риги, правило 180° камеры, свет), **неразрушающую 2D-ретушь** и **вёрстку страниц**, ограничивая помощь ИИ структурированными объектами `AIProposal`, которые требуют **явного одобрения человеком** до изменения сцены или страницы.\n\n## Архитектура и ключевые возможности\n\n- **Стек:** Electron 35, React 19, TypeScript, Zustand + Immer (`CommandBus` Undo/Redo до 200 шагов), Three.js (`@pixiv/three-vrm`, 21-суставный аналитический IK-решатель), PixiJS, Zod, `node:sqlite`, `pdf-lib`, `fflate`.\n- **7 режимов студии:** сценарий, персонажи, постановка, камера, раскадровка, страницы и публикация (RU/EN интерфейс, светлая/тёмная темы).\n- **10 форматов экспорта:** PNG, JPEG, WebP, многостраничный PDF, CBZ (`ComicInfo.xml`), SVG, слоистый OpenRaster (`.ora`), вертикальный Webtoon, GIF89a и MP4 (через системный `ffmpeg`).\n- **Human-in-the-Loop ИИ (`aiEngine.ts`):** адаптеры `offline-director`, `local-ollama` и `openai-compatible` по 13 режиссёрским сценариям; предупреждает при попытке перезаписать 3D-персонажа плоским изображением (автоматический агент `Judge` не используется — решения принимает только человек).\n- **Встроенная библиотека `CC0-1.0`:** 13 персонажей, 115 поз, 16 локаций, 105 пропсов, 10 шаблонов страниц и 6 процедурных WAV-эффектов.\n\n[[media:comic-director-stage-manga]]\n\n[[media:comic-director-pages-editor]]\n\n## Стадия готовности, проверка и ограничения\n\n- **Стадия:** завершённый настольный прототип `v1.0.0` (не коммерческий продукт; Windows-сборка является неподписанной сборкой разработчика).\n- **Техническая проверка:** `12/12` модульных и 20-шаговых интеграционных тестов Vitest, `npm run typecheck` и `npm run build` завершены с кодом `0`, пройден E2E-сценарий Playwright в Chromium и проверена сборка NSIS/portable `.exe` (`docs/VERIFICATION_REPORT.md`). Тесты проверяют технические контракты и рендеринг, а **не пользовательскую эффективность**.\n- **Ограничения:** внешняя генерация через платные LLM проверялась на `test-mock`; headless Node CLI-растеризатор PNG использует упрощённый фолбэк для кириллических баблов (в Electron/Chromium, SVG и PDF кириллица рендерится полностью).\n\n## Авторский вклад и реализация ИИ-агентами\n\n- **Автор (Руслан Назаров — AI Product Architect & Researcher):** определил 14-модульную архитектуру, правила защиты 3D-консистентности, контракт `AIProposal` и руководил 20-шаговой приёмочной проверкой.\n- **ИИ-агенты:** реализация на React/Three.js/PixiJS/Electron, IK-решатель, процедурные `CC0-1.0` ассеты и наборы тестов Vitest/Playwright выполнены ИИ-агентами кодирования по авторским спецификациям.\n\n## Репозиторий и лицензия\n\n- **Публичный репозиторий (MIT; встроенные ассеты — CC0-1.0):** https://github.com/Ruslan-Nazarov/comic-director",
+  "body_en": "## Purpose and Problem Statement\n\n**Comic Director (`v1.0.0`)** is a local-first desktop prototype for creating comics, manga, vertical webtoons, and animatics. Purely generative AI comic tools break character consistency across panels and strip creators of directorial control over staging, camera angles, pacing, and lettering. Comic Director separates **3D staging** (skeletal rigs, 180° camera rule checks, lighting) from **non-destructive 2D retouching** and **page lettering**, constraining AI assistance to typed `AIProposal` objects that require **explicit human approval** before modifying any scene or panel.\n\n## Architecture and Key Features\n\n- **Stack:** Electron 35, React 19, TypeScript, Zustand + Immer (`CommandBus` Undo/Redo up to 200 steps), Three.js (`@pixiv/three-vrm`, 21-joint analytical IK solver), PixiJS, Zod, `node:sqlite`, `pdf-lib`, `fflate`.\n- **7 Studio Modes:** Script, Characters, Staging, Camera, Storyboard, Pages, and Publish (RU/EN UI, Light/Dark themes).\n- **10 Export Formats:** PNG, JPEG, WebP, multi-page PDF (`pdf-lib`), CBZ (`ComicInfo.xml`), SVG, layered OpenRaster (`.ora`), vertical Webtoon, GIF89a, and MP4 (via external `ffmpeg`).\n- **Human-in-the-Loop AI (`aiEngine.ts`):** Supports `offline-director`, `local-ollama`, and `openai-compatible` adapters across 13 directorial capabilities and warns against overwriting 3D characters with flat images (no automated `Judge` agent; all acceptance is human-driven).\n- **Built-in `CC0-1.0` Asset Library:** 13 characters, 115 skeletal poses, 16 3D locations, 105 props, 10 page templates, and 6 procedural WAV sound effects.\n\n[[media:comic-director-stage-manga]]\n\n[[media:comic-director-pages-editor]]\n\n## Readiness Stage, Verification & Limitations\n\n- **Readiness Stage:** Completed desktop prototype `v1.0.0` (not a finished commercial product; Windows executables are unsigned developer builds).\n- **Technical Verification:** `12/12` Vitest unit and 20-step integration tests passing, `npm run typecheck` and `npm run build` exit `0`, Playwright E2E scenario in Chromium and Windows NSIS/portable builds verified (`docs/VERIFICATION_REPORT.md`). These verify technical contracts, **not** user efficacy.\n- **Limitations:** External paid LLM generation was tested via `test-mock`; headless Node CLI PNG rasterizer uses a simplified fallback for Cyrillic speech bubbles (full native rendering works inside Electron/Chromium, SVG, and PDF).\n\n## Author Role & AI-Agent Attribution\n\n- **Author (Ruslan Nazarov — AI Product Architect & Researcher):** Defined the 14-module architecture, 3D-consistency protection rules, `AIProposal` human-in-the-loop contract, and directed the 20-step acceptance verification.\n- **AI Coding Agents:** React/Three.js/PixiJS/Electron implementation, 21-joint IK solver, procedural `CC0-1.0` assets, and Vitest/Playwright test suites were implemented by AI coding agents under author specifications.\n\n## Repository & License\n\n- **Public Repository (MIT; built-in starter assets CC0-1.0):** https://github.com/Ruslan-Nazarov/comic-director",
+  "editorialStatus": "final",
+  "relatedProjects": [],
+  "relatedPublications": [],
+  "tags": [
+    "AI",
+    "Experiments"
+  ],
+  "featured": true,
+  "heroImage": "",
+  "gallery": [],
+  "links": [
+    {
+      "label_ru": "Репозиторий comic-director (GitHub)",
+      "label_en": "comic-director repository (GitHub)",
+      "url": "https://github.com/Ruslan-Nazarov/comic-director"
+    }
+  ],
+  "status": "completed",
+  "order": 4,
+  "statusLabel_ru": "Прототип v1.0.0",
+  "statusLabel_en": "Prototype v1.0.0",
+  "license": "MIT (assets CC0-1.0)",
+  "byline_ru": "Руслан Назаров · AI Product Architect & Researcher",
+  "byline_en": "Ruslan Nazarov · AI Product Architect & Researcher"
+}
