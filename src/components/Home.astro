@@ -32,6 +32,13 @@ const heroPhrases=s.heroTitle.replaceAll(' — ','\u00a0— ').split(', ');
         :'An independent professional direction at the intersection of software product architecture and AI research: designing deterministic control planes, epistemic boundaries, and workspaces where humans retain goals and judgment while AI agents operate under explicit protocols.'}</p>
     </article>
   </section>
+  {lang==='en'&&<section class="home-articles" aria-labelledby="music-technology-heading">
+    <div class="section-heading">
+      <h2 id="music-technology-heading">Music Technology &amp; Intelligent Listening Systems</h2>
+      <a class="text-link" href="/en/music-technology/">Explore the portfolio →</a>
+    </div>
+    <p>Compare recordings, hear how a signal changes and explore the evidence behind a recommendation.</p>
+  </section>}
   {articles.length>0&&<section class="home-articles">
     <div class="section-heading"><h2>{lang==='ru'?'Избранные статьи':'Selected articles'}</h2><a class="text-link" href={`/${lang}/articles/`}>{lang==='ru'?'Все статьи':'All articles'} →</a></div>
     {articles.map((row:any)=><article class="simple-article">{articleCategory(row)&&<p class="small"><a href={`/${lang}/articles/#${row.articleCategory}`}>{articleCategory(row)![lang]}</a>{row.date&&<> · <time datetime={row.date.slice(0,7)}>{publicationDate(row,lang)}</time></>}</p>}<h3><a href={pathFor('publications',row,lang)}>{l(row,'title',lang)}</a></h3><p>{l(row,'summary',lang)}</p></article>)}

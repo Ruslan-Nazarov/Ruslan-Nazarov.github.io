@@ -1,0 +1,90 @@
+---
+import Base from '../../../layouts/Base.astro';
+const title = 'Music Technology & Intelligent Listening Systems';
+const description = 'A portfolio by Ruslan Nazarov on intelligent listening systems, music discovery, and learning through sound.';
+const groups = [
+  {
+    "group": "Listening and discovery",
+    "projects": [
+      {
+        "title": "Естіліс / MusicLab · desktop demo",
+        "summary": "Explore recording identity, playlist revisions and uncertain matches in a library of 900 fictional tracks. The public edition keeps live account connections disabled.",
+        "href": "https://github.com/Ruslan-Nazarov/estilis-musiclab"
+      },
+      {
+        "title": "Music Research Stand",
+        "summary": "Explore why a particular track was suggested, then follow relationships between recordings, instruments and techniques.",
+        "href": "https://github.com/Ruslan-Nazarov/music-research-stand"
+      },
+      {
+        "title": "Music Analytics · synthetic demonstration",
+        "summary": "Trace a listening event from a fictional input to a derived SQLite database. The original production resolver and dashboard are unavailable.",
+        "href": "https://github.com/Ruslan-Nazarov/music-analytics"
+      },
+      {
+        "title": "Music Live",
+        "summary": "Keep manual playback buttons and a separate conversation within reach in a Firefox popup.",
+        "href": "https://github.com/Ruslan-Nazarov/music-live"
+      }
+    ]
+  },
+  {
+    "group": "Sound and composition",
+    "projects": [
+      {
+        "title": "Trance Studio 1.4.2",
+        "summary": "Arrange a melodic trance track, export MIDI or WAV and inspect optional mentor feedback. Build the native client from source.",
+        "href": "https://github.com/Ruslan-Nazarov/trance-studio"
+      },
+      {
+        "title": "ReSono",
+        "summary": "Hear how a single production choice changes a sound. Compare a pair of generated signals and follow the evidence behind a historical claim.",
+        "href": "https://github.com/Ruslan-Nazarov/resono"
+      },
+      {
+        "title": "Mojo EQ",
+        "summary": "Explore the effect of equalization curves and inspect the signal features behind a suggested adjustment.",
+        "href": "https://github.com/Ruslan-Nazarov/mojo-eq"
+      },
+      {
+        "title": "Four Experiments",
+        "summary": "Explore language, type, cellular automata and the connections between spatial patterns and musical rhythm in Orbits.",
+        "href": "https://github.com/Ruslan-Nazarov/four-experiments"
+      },
+      {
+        "title": "Papanda Guitar",
+        "summary": "Practice a short original exercise, check a pitch and save an observation in a local journal.",
+        "href": "https://github.com/Ruslan-Nazarov/papanda-guitar"
+      },
+      {
+        "title": "Papanda Buds",
+        "summary": "Compare what a listener reports with the device telemetry actually observed.",
+        "href": "https://github.com/Ruslan-Nazarov/papanda-buds"
+      }
+    ]
+  }
+];
+---
+<Base lang="en" title={title} description={description} path="music-technology" translated={false} languageSwitchPath="">
+  <div class="wrap page-intro">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span>/</span><span aria-current="page">{title}</span></nav>
+    <h1>{title}</h1>
+    <p class="page-description">Independent software and research by Ruslan Nazarov</p>
+  </div>
+  <article class="wrap prose">
+    <p>Ruslan Nazarov develops tools for listening as a form of inquiry. A session can lead from identifying a recording to comparing two sounds, tracing a production technique, or testing a discovery rule.</p>
+    <p><a href="/en/projects/musiclab/">Read the MusicLab case study</a></p>
+    {groups.map(group => <section>
+      <h2>{group.group}</h2>
+      {group.projects.map(project => <section>
+        <h3><a href={project.href}>{project.title}</a></h3>
+        <p>{project.summary}</p>
+      </section>)}
+    </section>)}
+    <h2>Using the prototypes</h2>
+    <p>Each repository includes setup instructions, local test results and limitations. Optional AI services require your own credentials and may incur charges. Live integrations and physical devices require separate verification.</p>
+    <h2>Method and evidence</h2>
+    <p>Nazarov defines the research questions, domain models, interaction requirements and acceptance criteria. AI-assisted programming supports implementation and verification. The demonstrations exercise observable software behavior. Listening preference, learning outcomes and recommendation quality remain separate research questions.</p>
+    <p class="small">© 2026 Ruslan Nazarov. All Rights Reserved. Third-party components retain their own licenses.</p>
+  </article>
+</Base>
